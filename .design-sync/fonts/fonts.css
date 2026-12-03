@@ -1,0 +1,32 @@
+/* Newsreader, Geist and Geist Mono (variable, latin subset) and Noto Sans Old Turkic (Orkhon runes only) - the same files next/font/google serves on
+   tugrulsubekci.com (OFL). The --font-* variables next/font sets on <body> are set by PortfolioRoot (the converter ships only @font-face rules from this file);
+   globals.css maps them: --font-serif/--font-heading -> Newsreader, --font-sans -> Geist, --font-mono -> Geist Mono, --font-orkhon -> Noto Sans Old Turkic. */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./Newsreader-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./Geist-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./GeistMono-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans Old Turkic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./NotoSansOldTurkic-runes.woff2') format('woff2');
+  unicode-range: U+205A, U+2E30, U+10C00-10C48;
+}

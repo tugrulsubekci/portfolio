@@ -1,0 +1,101 @@
+{
+  "projectId": "d104787d-6b0f-4fa6-bcd8-1947ae571e59",
+  "pkg": "portfolio",
+  "globalName": "Portfolio",
+  "shape": "storybook",
+  "storybookConfigDir": ".storybook",
+  "storybookStatic": ".design-sync/sb-reference",
+  "srcDir": "../../../src/components",
+  "tsconfig": "tsconfig.bundle.json",
+  "entry": ".design-sync/.cache/pkg/index.ts",
+  "buildCmd": "node .design-sync/build-types.mjs",
+  "extraEntries": [
+    "../../PortfolioRoot.tsx"
+  ],
+  "extraFonts": [
+    "../../fonts/fonts.css"
+  ],
+  "readmeHeader": ".design-sync/conventions.md",
+  "provider": {
+    "component": "PortfolioRoot",
+    "props": {
+      "theme": "light"
+    }
+  },
+  "overrides": {
+    "ProjectCard": {
+      "cardMode": "column"
+    },
+    "AboutSection": {
+      "viewport": "900x1050"
+    },
+    "ExperienceSection": {
+      "viewport": "900x900"
+    },
+    "ProjectsArchive": {
+      "viewport": "900x1500"
+    },
+    "ProjectsSection": {
+      "viewport": "900x2000",
+      "cardMode": "column"
+    },
+    "Tooltip": {
+      "cardMode": "single",
+      "primaryStory": "Default"
+    },
+    "SiteHeader": {
+      "viewport": "1280x200",
+      "cardMode": "column"
+    },
+    "ProfileIntro": {
+      "cardMode": "column"
+    },
+    "MobileNav": {
+      "cardMode": "single",
+      "primaryStory": "Open",
+      "viewport": "390x844"
+    },
+    "Sheet": {
+      "cardMode": "single",
+      "primaryStory": "Site"
+    },
+    "TughraMaker": {
+      "viewport": "900x1300"
+    },
+    "OrkhonAlphabet": {
+      "viewport": "900x1400"
+    },
+    "RuneSkeleton": {
+      "viewport": "900x1050"
+    },
+    "Prose": {
+      "viewport": "900x800"
+    },
+    "TughraInspiration": {
+      "viewport": "900x2000"
+    },
+    "OrkhonScriptNotes": {
+      "viewport": "900x2000"
+    },
+    "Logo": {
+      "cardMode": "column"
+    },
+    "ConsentBanner": {
+      "cardMode": "single",
+      "primaryStory": "FirstVisit"
+    },
+    "Dialog": {
+      "cardMode": "single",
+      "primaryStory": "Site"
+    },
+    "AnalyticsOptOut": {
+      "cardMode": "single",
+      "primaryStory": "Counted"
+    }
+  },
+  "storyImports": {
+    "shim": [
+      "src/components/ui/"
+    ]
+  }
+}
