@@ -1,0 +1,26 @@
+name: IndexNow
+
+# Vercel reports each deployment back to GitHub; ping IndexNow once production is live.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production – portfolio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.deployment.sha }}
+
+      # The script has no dependencies; skip setup-node's pnpm cache (pnpm isn't installed in this job).
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - run: node scripts/indexnow.mjs

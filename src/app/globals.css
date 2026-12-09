@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant light (&:where(:root:not([data-theme="dark"]), :root:not([data-theme="dark"]) *));
+
+/* Keep in-page anchors clear of the sticky site header. */
+html {
+  scroll-padding-top: 7rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Respect the OS "reduce motion" setting: no transitions, animations or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Light is the default theme; dark applies only with <html data-theme="dark">. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* "Broadsheet": warm paper neutrals, near-black ink and one teal accent taken from the logo. */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f7f5f0;
+  --card: #faf8f4;
+  --surface: #efebe3;
+  --media: #ece8df;
+  --media-border: #d6d0c4;
+  --strong: #1b1a18;
+  --heading: #23221f;
+  --subtle: #3a3834;
+  --body: #4b4842;
+  --faint: #6d6a63;
+  --brand: #0b5c64;
+  --brand-hover: #094a51;
+  --indicator: #0b5c64;
+  --indicator-idle: #a8a296;
+  --line: #e3ded3;
+  --line-strong: #cdc7ba;
+  --danger: #a4262c;
+  /* "Needs work" on /stats: amber, lighter than brand so the two differ in lightness, not only hue. */
+  --caution: #d39a2f;
+  /* Logo only (src/lib/logo): Seljuk turquoise with a gold eye. Not for UI. */
+  --logo: #0e6f78;
+  --logo-eye: #d39a2f;
+}
+
+/* Also on any element with data-theme="dark": the admin's sidebar stays dark in either theme. */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141311;
+  --card: #181715;
+  --surface: #201f1c;
+  --media: #24221f;
+  --media-border: #3a3733;
+  --strong: #f2efe8;
+  --heading: #e7e3da;
+  --subtle: #d0ccc2;
+  --body: #b3aea4;
+  --faint: #8c887f;
+  --brand: #45bdb5;
+  --brand-hover: #7fd6cf;
+  --indicator: #45bdb5;
+  --indicator-idle: #5d5a54;
+  --line: #2a2825;
+  --line-strong: #3b3935;
+  --danger: #f0857f;
+  --caution: #e0ad4a;
+  --logo: #45bdb5;
+  --logo-eye: #f0c062;
+}
+
+/*
+ * shadcn/ui tokens, mapped onto the site palette above. They reference the site
+ * tokens, so they switch with data-theme automatically - no separate .dark block.
+ * Note: shadcn's `muted`/`accent` are SURFACE colours (hover/subtle backgrounds);
+ * the site's body-text and ink-link tokens are `body` and `brand`.
+ */
+:root {
+  --background: var(--page);
+  --foreground: var(--strong);
+  --card-foreground: var(--strong);
+  --popover: var(--surface);
+  --popover-foreground: var(--strong);
+  --primary: var(--brand);
+  --primary-foreground: var(--page);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--strong);
+  --muted: var(--surface);
+  --muted-foreground: var(--body);
+  --accent: var(--surface);
+  --accent-foreground: var(--strong);
+  --destructive: var(--danger);
+  --border: var(--line-strong);
+  --input: var(--line-strong);
+  --ring: var(--brand);
+  --radius: 0.25rem;
+}
+
+/* Semantic colour tokens: use these (bg-page, text-body, ...) instead of raw palette colours. */
+@theme inline {
+  /* site */
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-media: var(--media);
+  --color-media-border: var(--media-border);
+  --color-strong: var(--strong);
+  --color-heading: var(--heading);
+  --color-subtle: var(--subtle);
+  --color-body: var(--body);
+  --color-faint: var(--faint);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-danger: var(--danger);
+  --color-caution: var(--caution);
+  --color-indicator: var(--indicator);
+  --color-indicator-idle: var(--indicator-idle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-logo: var(--logo);
+  --color-logo-eye: var(--logo-eye);
+
+  /* shadcn/ui */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  /* fonts: the --font-* variables are set by next/font on <body> */
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-newsreader);
+  --font-heading: var(--font-newsreader);
+  --font-mono: var(--font-geist-mono);
+  /* Old Turkic runes: the variable is set only where the font is loaded (src/lib/fonts.ts). */
+  --font-orkhon: var(--font-orkhon-runes), "Noto Sans Old Turkic", sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* One focus ring everywhere: 2px ink outline. */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+body {
+  background: var(--page);
+  color: var(--strong);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Blog code. Shiki writes light colours inline and dark ones as --shiki-dark; the block's
+ * surface is the site's (CodeBlock), so only token colours switch with the theme.
+ */
+:root[data-theme="dark"] .shiki,
+:root[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark) !important;
+}
+
+/* Inline `code` in post text (code inside a block is styled by CodeBlock). */
+@layer components {
+  article :not(pre) > code {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.88em;
+    color: var(--strong);
+    background: var(--surface);
+    border-radius: 3px;
+    padding: 0.1em 0.35em;
+  }
+}
+
+/* Runes quoted in post text fall back to the Orkhon font (loaded by blog posts and /tughra only). */
+article {
+  font-family: var(--font-geist-sans), var(--font-orkhon-runes, "Noto Sans Old Turkic"), system-ui, sans-serif;
+}

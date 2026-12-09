@@ -1,0 +1,7 @@
+'use client';
+
+import { passkeyClient } from '@better-auth/passkey/client';
+import { createAuthClient } from 'better-auth/react';
+
+/** The browser side of the admin sign-in (`/api/auth`): GitHub, passkeys, sign-out. Only /admin pages load it. */
+export const authClient = createAuthClient({ basePath: '/api/auth', plugins: [passkeyClient()] });
